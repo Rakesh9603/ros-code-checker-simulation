@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROS Code Checker</title>
+</head>
+<body>
+    <h2>ROS Code Checker & Simulator</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="zipfile" required>
+        <button type="submit">Run</button>
+    </form>
+
+    {% if result %}
+        <h3>Checker Output</h3>
+        <pre>{{ result }}</pre>
+    {% endif %}
+
+    {% if logs %}
+        <h3>Simulation Logs</h3>
+        <ul>
+            {% for log in logs %}
+                <li>{{ log }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
